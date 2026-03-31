@@ -17,6 +17,58 @@
   }
 }
 
+.today-ranking {
+  display: flex;
+  gap: 20px; /* espacio entre columnas */
+  margin-bottom: 50px;
+}
+
+.score-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-family: 'Courier New', monospace; /* vibe retro */
+}
+
+.score-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 6px 10px;
+  margin-bottom: 4px;
+
+  background: #0f172a; /* oscuro */
+  border-radius: 6px;
+
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* hover tipo UI */
+.score-list li:hover {
+  background: #1e293b;
+}
+
+/* ranking (#1, #2...) */
+.score-list .rank {
+  width: 40px;
+  font-weight: bold;
+  color: #94a3b8;
+}
+
+/* nombre */
+.score-list .name {
+  flex: 1;
+  text-align: left;
+  color: #e2e8f0;
+}
+
+/* puntuación */
+.score-list .score {
+  font-weight: bold;
+  color: #22c55e; /* verde tipo score */
+}
+
 .hero {
   position: relative;
 
