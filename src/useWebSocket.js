@@ -11,7 +11,8 @@ function useWebSocket() {
 
     useEffect(() => {
         const client = new Client({
-            brokerURL: 'ws://localhost:8080/stats-ws',
+            brokerURL: 'wss://ferpinan.eus/stats-ws',
+            // brokerURL: 'ws://ferpinan:8090/stats-ws',
             reconnectDelay: 5000,
         });
 
