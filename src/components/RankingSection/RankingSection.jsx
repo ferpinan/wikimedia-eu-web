@@ -28,7 +28,7 @@ function RankingList({ title, items, type = 'article', showScore = true }) {
   )
 }
 
-function RankingSection({ stats, isLoading }) {
+function RankingSection({ period, periodDescription, stats, isLoading }) {
   if (isLoading) {
     return (
       <div className="stats-loading" role="status" aria-live="polite">
@@ -39,15 +39,22 @@ function RankingSection({ stats, isLoading }) {
   }
 
   return (
-    <section className="today-ranking" aria-label="Eguneko sailkapenak">
-      <RankingList
-        title="Aldatutako Azken artikuluak"
-        items={stats.recentArticles.slice(0, 10)}
-        showScore={false}
-      />
-      <RankingList title="Top Aldatutako artikuluak" items={stats.articleRanking} />
-      <RankingList title="Top Aldatzaileak" items={stats.userRanking} type="user" />
-    </section>
+    <div className="period-content">
+      <p className="counter">
+        {periodDescription} aldatutako Euskarazko artikuluak: {stats.editCount}
+      </p>
+      <section className="today-ranking" aria-label="Estatistika sailkapenak">
+        {period === 'daily' && (
+          <RankingList
+            title="Aldatutako Azken artikuluak"
+            items={stats.recentArticles.slice(0, 10)}
+            showScore={false}
+          />
+        )}
+        <RankingList title="Top Aldatutako artikuluak" items={stats.articleRanking} />
+        <RankingList title="Top Aldatzaileak" items={stats.userRanking} type="user" />
+      </section>
+    </div>
   )
 }
 

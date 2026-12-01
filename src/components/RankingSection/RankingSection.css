@@ -34,6 +34,17 @@
   box-sizing: border-box;
 }
 
+.period-content {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+}
+
+.period-content .counter {
+  margin: 0 0 12px;
+}
+
 .ranking-list {
   min-width: 0;
   flex: 1 1 0;

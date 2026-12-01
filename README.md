@@ -4,7 +4,11 @@ A React and Vite dashboard displaying live statistics for the Basque-language
 Wikipedia. The interface is in Basque and receives updates through STOMP over
 WebSocket.
 
-The dashboard displays the daily edit count and three columns, in this order:
+The dashboard offers daily, monthly, yearly, and all-time statistics. Each period
+shows the edit count, top edited articles, and top editors. Daily statistics
+also show the 10 most recently modified articles.
+
+The daily view displays these columns in order:
 
 1. **Aldatutako Azken artikuluak**: the 10 most recently modified articles.
 2. **Top Aldatutako artikuluak**: articles ranked by edit count.
@@ -40,14 +44,19 @@ variables or `.env` file are required or read by the application.
 | Setting | Default |
 | --- | --- |
 | Broker URL | `wss://ferpinan.eus/stats-ws` |
-| Subscription destination | `/topic/daily-stats` |
+| Subscription destinations | `/topic/daily-stats`, `/topic/monthly-stats`, `/topic/yearly-stats`, `/topic/alltime-stats` |
 | Reconnection delay | `5000` ms |
 | Incoming heartbeat | `10000` ms |
 | Outgoing heartbeat | `10000` ms |
 
-To use a different backend, update `brokerURL` and, if needed, the subscription
-destination in that file. For local development, use a `ws://` URL pointing to
+To use a different backend, update `brokerURL` and, if needed, the topic
+destinations in that file. For local development, use a `ws://` URL pointing to
 your local backend. Pages served over HTTPS must use `wss://`.
+
+The client subscribes to `/topic/daily-stats`, `/topic/monthly-stats`,
+`/topic/yearly-stats`, and `/topic/alltime-stats`. Each topic must publish a
+complete statistics snapshot using the message format below. The monthly,
+yearly, and all-time snapshots do not need a `recentArticles` field.
 
 The endpoint must support STOMP over a native WebSocket connection. The frontend
 does not use a SockJS transport or a REST fallback. Configure the backend to

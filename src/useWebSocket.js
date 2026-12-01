@@ -8,8 +8,15 @@ const initialStats = {
   userRanking: [],
 }
 
+const statPeriods = {
+  daily: '/topic/daily-stats',
+  monthly: '/topic/monthly-stats',
+  yearly: '/topic/yearly-stats',
+  allTime: '/topic/alltime-stats',
+}
+
 function getStats(payload) {
-  if (!payload || typeof payload !== 'object') return initialStats
+  if (!payload || typeof payload !== 'object' || Array.isArray(payload)) return null
 
   return {
     articleRanking: Array.isArray(payload.articleRanking) ? payload.articleRanking : [],
@@ -20,28 +27,35 @@ function getStats(payload) {
 }
 
 function useWebSocket() {
-  const [stats, setStats] = useState(initialStats)
-  const [isLoading, setIsLoading] = useState(true)
+  const [statsByPeriod, setStatsByPeriod] = useState(() =>
+    Object.fromEntries(Object.keys(statPeriods).map((period) => [period, initialStats])),
+  )
+  const [loadingByPeriod, setLoadingByPeriod] = useState(() =>
+    Object.fromEntries(Object.keys(statPeriods).map((period) => [period, true])),
+  )
 
   useEffect(() => {
     const client = new Client({
       brokerURL: 'wss://ferpinan.eus/stats-ws',
+      // brokerURL: 'ws://localhost:8080/stats-ws',
       reconnectDelay: 5000,
       heartbeatIncoming: 10000,
       heartbeatOutgoing: 10000,
     })
 
     client.onConnect = () => {
-      client.subscribe('/topic/daily-stats', (message) => {
-        try {
-          const payload = JSON.parse(message.body)
-          if (!payload || typeof payload !== 'object' || Array.isArray(payload)) return
+      Object.entries(statPeriods).forEach(([period, destination]) => {
+        client.subscribe(destination, (message) => {
+          try {
+            const stats = getStats(JSON.parse(message.body))
+            if (!stats) return
 
-          setStats(getStats(payload))
-          setIsLoading(false)
-        } catch {
-          // Keep the last valid snapshot if a malformed message arrives.
-        }
+            setStatsByPeriod((currentStats) => ({ ...currentStats, [period]: stats }))
+            setLoadingByPeriod((currentLoading) => ({ ...currentLoading, [period]: false }))
+          } catch {
+            // Keep the last valid snapshot if a malformed message arrives.
+          }
+        })
       })
     }
 
@@ -52,7 +66,7 @@ function useWebSocket() {
     }
   }, [])
 
-  return { stats, isLoading }
+  return { statsByPeriod, loadingByPeriod }
 }
 
 export default useWebSocket
