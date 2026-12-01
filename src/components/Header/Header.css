@@ -1,0 +1,26 @@
+.hero {
+  margin-top: 40px;
+  width: 100%;
+  text-align: center;
+}
+
+.hero-logo {
+  display: block;
+  width: min(70%, 700px);
+  height: auto;
+  margin: 0 auto;
+}
+
+.counter {
+  display: inline-flex;
+  margin: 24px 0;
+  padding: 8px 12px;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  color: var(--accent);
+  background: var(--accent-bg);
+  font-family: var(--mono);
+  font-size: 16px;
+  line-height: 1.35;
+  text-align: center;
+}
